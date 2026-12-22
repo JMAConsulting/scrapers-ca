@@ -39,7 +39,10 @@ class ChathamKentPersonScraper(CanadianScraper):
 
             p.image = page.xpath('//div[@id="mainContent"]//img/@src')[0]
 
-            address = page.xpath("//hr/following-sibling::*")[1].text_content()
+            try:
+              address = page.xpath("//h3[contains(text(), 'Contact')]/following-sibling::*")[0].text_content()
+            except IndexError:
+              address = page.xpath("//p[contains(text(), 'Chatham')]")[0].text_content()
             p.add_contact("address", address, "legislature")
             email = self.get_email(page)
             p.add_contact("email", email)
@@ -49,7 +52,7 @@ class ChathamKentPersonScraper(CanadianScraper):
 
         page = self.lxmlize(COUNCIL_PAGE)
 
-        mayor_url = page.xpath('//@href[contains(., "Mayor-")]')[0]
+        mayor_url = page.xpath('//a[contains(., "Office of the Mayor")]/@href')[0]
         page = self.lxmlize(mayor_url)
         contact_page = self.lxmlize(MAYOR_CONTACT_PAGE)
 

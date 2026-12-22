@@ -14,7 +14,7 @@ class ChathamKent(CanadianJurisdiction):
         organization = Organization(self.name, classification=self.classification)
 
         organization.add_post(role="Mayor", label=self.division_name, division_id=self.division_id)
-        for ward_number, stop in enumerate((3, 4, 3, 3, 3, 7), 1):
+        for ward_number, stop in enumerate((3, 3, 2, 2, 3, 3, 3, 3), 1):
             for seat_number in range(1, stop):
                 organization.add_post(
                     role="Councillor",
